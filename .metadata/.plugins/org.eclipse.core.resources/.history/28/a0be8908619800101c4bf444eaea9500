@@ -1,0 +1,40 @@
+package com.example.productapi.controller;
+
+import com.example.productapi.exception.record;
+import com.example.productapi.security.JwtUtil;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+  private final AuthenticationManager authenticationManager;
+  private final JwtUtil jwtUtil;
+  private final UserDetailsService userDetailsService;
+
+  public AuthController(AuthenticationManager authenticationManager, JwtUtil jwtUtil,
+                        UserDetailsService userDetailsService) {
+    this.authenticationManager = authenticationManager;
+    this.jwtUtil = jwtUtil;
+    this.userDetailsService = userDetailsService;
+  }
+
+  @PostMapping("/login")
+  public ResponseEntity<?> login(@RequestBody LoginRequest req) {
+    Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(req.username(), req.password()));
+    UserDetails ud = (UserDetails) auth.getPrincipal();
+    String token = jwtUtil.generateToken(ud.getUsername());
+    return ResponseEntity.ok(Map.of("token", "token", "tokenType", "Bearer"));
+  }
+
+  public void LoginRequest(@NotBlank String username, @NotBlank String password) {}
+}

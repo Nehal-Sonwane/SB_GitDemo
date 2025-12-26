@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aop-reference-model>
+<aop-project name="MVC-1"/>
+<aop-project name="SB-SpringProfilling"/>
+<aop-project name="SB-DataJPAEmployee"/>
+<aop-project name="SB-SpringLogger"/>
+<aop-project name="SB-SwaggerOpenApi"/>
+<aop-project name="SB-ExceptionValidation"/>
+<aop-project name="SB-SpringOneToOneMapping"/>
+<aop-project name="product-api"/>
+<aop-project name="SB-SpringRestDevlopementWeb"/>
+<aop-project name="SB-RestAPI"/>
+<aop-project name="SB-SpringRestDevlopement1"/>
+<aop-project name="SB-SpringUserManagement"/>
+<aop-project name="SB-SpringRestMailSending"/>
+<aop-project name="SB-SpringRestDevlopement"/>
+<aop-project name="SB-SpringActuatorEg"/>
+<aop-project name="SB-SpringTesting"/>
+<aop-project name="SB-SpringTesting1"/>
+<aop-project name="SB-SpringJettyServer"/>
+</aop-reference-model>
